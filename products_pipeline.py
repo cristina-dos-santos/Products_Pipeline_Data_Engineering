@@ -31,7 +31,7 @@ with open("producao_alimentos.csv", 'r') as file:
     for linha in leitor:
         if int(linha[1]) > 10:
             linha[3] = remover_ponto(linha[3])
-            margem_lucro = (linha[3] / float(linha[1])) - float(linha[2]) #perguntar sempre na equipa de negócio qual é a fórmula para calcular determinado valor ou kpi
+            margem_lucro = round((linha[3] / float(linha[1])) - float(linha[2]),2) #perguntar sempre na equipa de negócio qual é a fórmula para calcular determinado valor ou kpi
             conexao.execute("INSERT INTO producao (produto, quantidade, preco_medio, receita_total, margem_lucro) VALUES (?, ?, ?, ?, ?)", (linha[0], linha[1], linha[2], linha[3], margem_lucro)) 
 
     conexao.commit() #gravar informacao
@@ -39,4 +39,4 @@ with open("producao_alimentos.csv", 'r') as file:
     conexao.close() #fechar a conexao
 
 
-print("Quarta etapa concluída com sucesso!")
+print("Exercício concluído com sucesso!")
