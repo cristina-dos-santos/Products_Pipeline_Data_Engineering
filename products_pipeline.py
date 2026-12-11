@@ -25,16 +25,18 @@ with open("producao_alimentos.csv", 'r') as file:
                 produto TEXT,
                 quantidade INTEGER,
                 preco_medio REAL,
-                receita_total REAL)''')
+                receita_total REAL,
+                margem_lucro REAL)''') #adicionar a coluna pedida
 
     for linha in leitor:
         if int(linha[1]) > 10:
             linha[3] = remover_ponto(linha[3])
-            conexao.execute("INSERT INTO producao (produto, quantidade, preco_medio, receita_total) VALUES (?, ?, ?, ?)", linha)
+            margem_lucro = (linha[3] / float(linha[1])) - float(linha[2]) #perguntar sempre na equipa de negócio qual é a fórmula para calcular determinado valor ou kpi
+            conexao.execute("INSERT INTO producao (produto, quantidade, preco_medio, receita_total, margem_lucro) VALUES (?, ?, ?, ?, ?)", (linha[0], linha[1], linha[2], linha[3], margem_lucro)) 
 
     conexao.commit() #gravar informacao
     print(conexao.execute("SELECT * FROM producao").fetchall())
     conexao.close() #fechar a conexao
 
 
-print("Terceira etapa concluída com sucesso!")
+print("Quarta etapa concluída com sucesso!")
