@@ -3,6 +3,9 @@
 import csv
 import sqlite3 as sqlite
 
+def remover_ponto(valor):
+    return int(valor.replace(".", ""))
+
 #abrir o arquivo com os dados brutos
 with open("producao_alimentos.csv", 'r') as file:
     #criar um leitor para ler o arquivo
@@ -26,11 +29,12 @@ with open("producao_alimentos.csv", 'r') as file:
 
     for linha in leitor:
         if int(linha[1]) > 10:
+            linha[3] = remover_ponto(linha[3])
             conexao.execute("INSERT INTO producao (produto, quantidade, preco_medio, receita_total) VALUES (?, ?, ?, ?)", linha)
 
     conexao.commit() #gravar informacao
-    #print(conexao.execute("SELECT * FROM producao").fetchall())
+    print(conexao.execute("SELECT * FROM producao").fetchall())
     conexao.close() #fechar a conexao
 
 
-print("Segunda etapa concluída com sucesso!")
+print("Terceira etapa concluída com sucesso!")
